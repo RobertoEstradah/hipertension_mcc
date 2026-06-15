@@ -1,0 +1,3 @@
+Variable,Ceros→NaN,Imputación,Winsorización,Transformación,Stat. Shapiro antes,Stat. Shapiro después,Resultado
+estatura,Sí (24 valores),Media,IQR × 1.5,No (skew bajo),0.8626,0.9458,Normalidad aproximada ✅
+tension_arterial,Sí (29 valores),Media,IQR × 1.5,No (skew bajo),0.9196,0.9718,Normalidad aproximada ✅

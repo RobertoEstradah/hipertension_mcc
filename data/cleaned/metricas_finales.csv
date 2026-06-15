@@ -1,0 +1,5 @@
+Modelo,Accuracy,Precision,Recall,F1,ROC_AUC
+Random_Forest,0.9049,0.9348,0.9165,0.9256,0.9088
+Arbol_Decision,0.9026,0.9345,0.913,0.9236,0.9087
+KNN,0.8809,0.9076,0.9076,0.9076,0.8903
+Regresion_Logistica,0.8419,0.8559,0.9076,0.881,0.8877

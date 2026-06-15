@@ -1,0 +1,3 @@
+Grupo,tension_arterial_mean,tension_arterial_median,tension_arterial_std,imc_mean,imc_median,imc_std,edad_mean,edad_median,edad_std
+Con riesgo,125.25,122.0,17.11,28.08,28.66,8.0,45.01,47.0,11.94
+Sin riesgo,122.45,119.0,22.71,13.75,16.38,10.52,51.51,59.0,17.37

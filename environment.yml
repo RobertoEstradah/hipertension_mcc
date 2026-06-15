@@ -1,0 +1,17 @@
+name: hipertension
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - python=3.11
+  - jupyterlab
+  - pandas
+  - numpy
+  - matplotlib
+  - seaborn
+  - scipy
+  - scikit-learn
+  - joblib
+  - pip
+  - pip:
+      - pathlib
