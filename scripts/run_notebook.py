@@ -2,8 +2,8 @@
 Ejecuta un notebook con el SelectorEventLoopPolicy para evitar el bug de ZMQ
 en Python 3.14 + Windows (Proactor loop).
 
-Uso:
-    python run_notebook.py Notebooks/01_Analisis_exploratorio.ipynb
+Uso (desde la raíz del repositorio):
+    python scripts/run_notebook.py notebooks/01_eda_analisis_exploratorio.ipynb
 """
 import sys
 import os

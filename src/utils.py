@@ -4,11 +4,11 @@ Utilidades compartidas: rutas del proyecto, constantes y helpers de visualizaci�
 from pathlib import Path
 
 # ── Rutas ─────────────────────────────────────────────────────────────────────
-BASE_DIR     = Path("D:/MAESTRIA - EVIDENCIAS/Segundo semestre/Estadistica computacional/Proyectos/Hipertension")
-DATA_DIR     = BASE_DIR / "Data" / "raw" / "raw"
-DATA_NEW_DIR = BASE_DIR / "Data" / "raw" / "cleaned"
-MODELS_DIR   = DATA_NEW_DIR / "modelos"
+BASE_DIR     = Path(__file__).resolve().parents[1]   # raíz del repositorio
+DATA_DIR     = BASE_DIR / "data" / "raw"
+DATA_NEW_DIR = BASE_DIR / "data" / "cleaned"
 RESULTS_DIR  = BASE_DIR / "results"
+MODELS_DIR   = RESULTS_DIR / "models"
 FIGURES_DIR  = RESULTS_DIR / "figures"
 METRICS_DIR  = RESULTS_DIR / "metrics"
 

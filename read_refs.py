@@ -1,6 +1,6 @@
 import json, pathlib
 
-BASE = pathlib.Path(r"D:\MAESTRIA - EVIDENCIAS\Segundo semestre\Estadistica computacional\Proyectos\Hipertension\Referencia\Notebooks")
+BASE = pathlib.Path(__file__).resolve().parent / "Referencia" / "Notebooks"
 
 for nb_path in sorted(BASE.glob("*.ipynb")):
     nb = json.load(open(nb_path, encoding="utf-8"))
