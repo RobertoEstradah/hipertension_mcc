@@ -1,6 +1,8 @@
 # Riesgo de hipertensión arterial con datos de la ENSANUT
 
-Proyecto del curso de Estadística Computacional (maestría). Usa 4,363 registros de la Encuesta Nacional de Salud y Nutrición (ENSANUT) de México, con 35 variables clínicas y antropométricas, y compara cuatro clasificadores para la variable `riesgo_hipertension` (0 = sin riesgo, 1 = con riesgo).
+Proyecto del curso de Estadística Computacional (maestría). Compara cuatro clasificadores para la variable `riesgo_hipertension` (0 = sin riesgo, 1 = con riesgo) con 4,363 registros y 34 variables: edad, sexo, medidas corporales, análisis de sangre, sueño y actividad física, entre otras.
+
+Los datos son el [Hipertension Arterial Mexico Data Set](https://www.kaggle.com/datasets/frederickfelix/hipertensin-arterial-mxico) de Kaggle, de Axel Frederick Félix Jiménez y Vania Lee, con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Lo armaron con tres archivos de la [ENSANUT Continua 2022](https://ensanut.insp.mx/encuestas/ensanutcontinua2022/descargas.php): antropometría y tensión arterial, determinaciones bioquímicas y actividad física. El CSV está en `data/raw/`; los de `data/cleaned/` son versiones modificadas que genera este proyecto.
 
 ## Resultados
 
@@ -19,12 +21,14 @@ El 64.5 % de los registros es de la clase «con riesgo», así que un modelo que
 
 ## Sobre la variable objetivo
 
-`riesgo_hipertension` viene incluida en el CSV de origen: este repositorio no la construye y el archivo no documenta cómo se definió. Al revisarla:
+`riesgo_hipertension` no es un diagnóstico. El autor del dataset explicó en [un comentario en Kaggle](https://www.kaggle.com/datasets/frederickfelix/hipertensin-arterial-mxico/discussion/467520) que la creó con una regla de umbrales sobre las mismas variables del CSV: marca riesgo si se cumple alguno de seis grupos de condiciones, y el primero es edad > 40, tensión arterial > 100 e IMC > 24.
 
-- Depende sobre todo del IMC. El IMC solo separa las clases con un ROC AUC de 0.885, cerca del 0.909 del mejor modelo, y el 92.9 % de las personas con IMC de 25 o más está marcado «con riesgo».
-- La tensión arterial medida casi no la separa: ROC AUC de 0.554, con medias de 122.5 (sin riesgo) y 125.2 (con riesgo).
+Aplicada a este CSV:
 
-Por eso los modelos predicen esta etiqueta, que sigue de cerca al IMC, y no hipertensión medida. El reporte (`reports/`) añade otra lectura: parte de las personas con hipertensión diagnosticada recibe tratamiento, y la etiqueta refleja ese estado clínico tratado. Las cifras de esta sección se reproducen con `python src/auditoria_etiqueta.py`.
+- La regla tal como se publicó coincide con la etiqueta en el 74.8 % de los registros. Nunca marca riesgo donde la etiqueta dice 0, pero deja sin explicar 1,100 de los 2,816 casos con riesgo.
+- Sin la condición de edad, tensión arterial > 100 e IMC > 24 bastan para reproducir el 92.2 % de las etiquetas, también sin marcar riesgo donde la etiqueta dice 0.
+
+Por eso el IMC solo separa las clases con un ROC AUC de 0.885, cerca del 0.909 del mejor modelo: los modelos aprenden a reproducir esta regla, no a predecir hipertensión medida. La tensión arterial casi no separa las clases (ROC AUC de 0.554): el 90.3 % de los registros supera 100, así que esa condición casi siempre se cumple. Las cifras de esta sección se reproducen con `python src/auditoria_etiqueta.py`.
 
 ## Notebooks
 
@@ -62,7 +66,7 @@ hipertension_mcc/
 │                    evaluation.py y auditoria_etiqueta.py
 ├── scripts/         run_notebook.py: ejecuta un notebook desde la terminal
 ├── data/
-│   ├── raw/         Hipertension_Arterial_Mexico.csv (ENSANUT, latin1, índice FOLIO_I)
+│   ├── raw/         Hipertension_Arterial_Mexico.csv (de Kaggle; latin1, índice FOLIO_I)
 │   └── cleaned/     CSV que genera el pipeline
 ├── results/
 │   ├── figures/     gráficas en PNG
@@ -94,4 +98,5 @@ python scripts/run_notebook.py notebooks/07_mod_entrenamiento.ipynb
 - **Índice:** `FOLIO_I`, clave de la encuesta (ej. `2022_01001004`).
 - **Ceros inválidos:** en `estatura`, `tension_arterial`, `cintura` y otras variables se reemplazan por `NaN` antes de imputar.
 - **`imc`:** viene en el CSV (`masa_corporal` renombrada); el proyecto no lo calcula.
+- **IMC = 1:** 943 registros (21.6 %) traen `masa_corporal` = 1, un valor imposible que parece marcar un dato no registrado. La limpieza no lo trata como faltante: en los datos con que se entrenan los modelos queda como un mismo valor repetido, y el 80 % de esos registros tiene etiqueta 0, así que los modelos pueden usarlo como señal.
 - **`genero`:** 1 = hombre, 2 = mujer.
